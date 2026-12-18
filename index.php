@@ -14,6 +14,11 @@ dashboard_header('Dashboard');
     <div class="section-title"><span><small>DASHBOARD</small><h1>YOUR PROJECTS</h1></span><p>Select a project to begin managing its services.</p></div>
     <div class="project-cards">
         <article class="project-card">
+            <div class="project-card-heading"><span class="project-icon portfolio-icon"><i data-lucide="clipboard-list"></i></span></div>
+            <div><h2>aPaste</h2><a href="https://paste.awarner.co.uk" target="_blank" rel="noreferrer">paste.awarner.co.uk <i data-lucide="external-link"></i></a><p>Manage pastes, branding and upload protection.</p></div>
+            <a class="primary-button" href="/apaste/">Manage project <i data-lucide="arrow-right"></i></a>
+        </article>
+        <article class="project-card">
             <div class="project-card-heading"><span class="project-icon tile-icon"><i data-lucide="<?= $escape($tileSettings['icon']) ?>"></i></span><span class="project-state"><i></i>Ready</span></div>
             <div><h2><?= $escape($tileSettings['title']) ?></h2><a href="https://<?= $escape($tileSettings['domain']) ?>" target="_blank" rel="noreferrer"><?= $escape($tileSettings['domain']) ?> <i data-lucide="external-link"></i></a><p><?= $escape($tileSettings['description']) ?></p></div>
             <a class="primary-button" href="/tileimagegen/">Manage project <i data-lucide="arrow-right"></i></a>
