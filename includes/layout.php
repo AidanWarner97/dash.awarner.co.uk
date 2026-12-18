@@ -17,6 +17,8 @@ function dashboard_header(string $title, string $active = 'dashboard', ?string $
     $portfolioOpen = $project === 'portfolio';
     $evolutionOpen = $project === 'evolutioncdn';
     $discordBotsOpen = $project === 'discordbots';
+    $apasteOpen = $project === 'apaste';
+    $apasteSettings = project_settings('apaste');
     $tileSettings = project_settings('tileimagegen');
     $portfolioSettings = project_settings('portfolio');
     $evolutionSettings = project_settings('evolutioncdn');
@@ -53,7 +55,14 @@ function dashboard_header(string $title, string $active = 'dashboard', ?string $
                 <p class="nav-heading">General</p>
                 <a class="nav-item<?= $active === 'dashboard' ? ' active' : '' ?>" href="/"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
                 <p class="nav-heading">Projects</p>
-                <?= dashboard_nav_link('/apaste/', 'clipboard-list', 'aPaste', $active === 'apaste') ?>
+                <details class="project-group"<?= $apasteOpen ? ' open' : '' ?>>
+                    <summary><span class="project-icon apaste-icon"><i data-lucide="<?= htmlspecialchars($apasteSettings['icon'], ENT_QUOTES, 'UTF-8') ?>"></i></span><span><strong><?= htmlspecialchars($apasteSettings['title'], ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars($apasteSettings['domain'], ENT_QUOTES, 'UTF-8') ?></small></span><i class="chevron" data-lucide="chevron-down"></i></summary>
+                    <div class="project-links">
+                        <?= dashboard_nav_link('/apaste/', 'house', 'Overview', $active === 'apaste-overview') ?>
+                        <?= dashboard_nav_link('/apaste/pastes/', 'files', 'Pastes', $active === 'apaste-pastes') ?>
+                        <?= dashboard_nav_link('/apaste/settings/', 'settings', 'Settings', $active === 'apaste-settings') ?>
+                    </div>
+                </details>
                 <details class="project-group"<?= $tileOpen ? ' open' : '' ?>>
                     <summary><span class="project-icon tile-icon"><i data-lucide="<?= htmlspecialchars($tileSettings['icon'], ENT_QUOTES, 'UTF-8') ?>"></i></span><span><strong><?= htmlspecialchars($tileSettings['title'], ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars($tileSettings['domain'], ENT_QUOTES, 'UTF-8') ?></small></span><i class="chevron" data-lucide="chevron-down"></i></summary>
                     <div class="project-links">

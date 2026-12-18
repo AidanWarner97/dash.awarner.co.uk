@@ -4,6 +4,11 @@ The aPaste project page calls the aPaste server's management API from PHP over
 HTTPS. It provides status, paste browsing and deletion, branding, and upload
 limits. The dashboard does not connect to aPaste's MariaDB server.
 
+The aPaste project has an overview, a Pastes page for browsing and deletion,
+and a Settings page. Project identity is saved separately from the site's
+branding and upload limits. The dashboard project domain is used for public
+links; the API URL is configured independently.
+
 1. Generate a unique token on a trusted machine with `openssl rand -hex 32`.
 2. Set `APASTE_API_TOKEN` to that token in aPaste's protected server
    environment and restart aPaste.
@@ -23,5 +28,5 @@ the browser. The token grants full management access; rotate it on both
 servers if compromised. aPaste needs a restart after changing its token.
 
 Errors, including an unavailable service or rejected credentials, are shown
-on the aPaste project page. Existing dashboard authentication and CSRF
+on the aPaste project pages. Existing dashboard authentication and CSRF
 protection apply to all page actions. Full API details are in aPaste's README.

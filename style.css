@@ -98,6 +98,7 @@ svg { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
 .portfolio-icon { color: var(--base-dark); background: var(--text); }
 .evolution-icon { color: #a6e3a1; background: #26362f; border-color: #4d705c; }
 .discord-bots-icon { color: #f9e2af; background: #3b3440; border-color: #806f89; }
+.apaste-icon { color: #89dceb; background: #263b46; border-color: #517b89; }
 .chevron { width: 0.9rem; color: var(--muted); transition: transform 150ms; }
 .project-group[open] .chevron { transform: rotate(180deg); }
 .project-links { display: grid; gap: 0.15rem; margin: 0.25rem 0 0.65rem 1.65rem; padding-left: 1rem; border-left: 2px solid var(--line); }
@@ -538,6 +539,27 @@ main { grid-column: 2; width: min(1160px, 100%); margin: 0 auto; padding: 2rem; 
 .connection-state.error i { background: #f38ba8; }
 .settings-actions { display: flex; grid-column: 1 / -1; justify-content: flex-end; }
 .settings-fields label small { color: var(--muted); font-size: 0.58rem; font-weight: 500; line-height: 1.5; }
+.apaste-settings { display: grid; gap: 1rem; }
+.apaste-settings .settings-accordion { border: 1px solid var(--line); border-radius: var(--radius); }
+.settings-fields .apaste-toggle { display: flex; align-items: center; gap: 0.65rem; }
+.settings-fields .apaste-toggle input { width: 1.15rem; min-height: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
+.settings-fields input[type="color"] { max-width: 6rem; padding: 0.3rem; }
+.apaste-browser { margin-top: 1rem; }
+.apaste-list-row { align-items: center; }
+.apaste-list-link { color: var(--text); text-decoration: none; }
+.apaste-list-link:hover { color: var(--accent); text-decoration: underline; }
+.apaste-list-actions { display: flex; align-items: center; gap: 0.45rem; }
+.apaste-list-actions form { margin: 0; }
+.apaste-pagination { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1.2rem; border-top: 1px solid var(--line); }
+.apaste-pagination span { color: var(--muted); font-size: 0.68rem; }
+.apaste-paste-body { max-height: 70vh; margin: 1.2rem; padding: 1rem; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); background: var(--base); font: 0.8rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; tab-size: 4; }
+.apaste-settings-actions { display: flex; justify-content: flex-end; }
+@media (max-width: 480px) {
+    .apaste-list-row { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .apaste-list-actions { justify-content: flex-start; }
+    .apaste-paste-body { margin: 0.8rem; }
+    .apaste-settings-actions .primary-button { width: 100%; }
+}
 .catalogue-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .catalogue-summary span { min-width: 0; padding: 1rem 1.2rem; border-right: 1px solid var(--line); }
 .catalogue-summary span:last-child { border-right: 0; }

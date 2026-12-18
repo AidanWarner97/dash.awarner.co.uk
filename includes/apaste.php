@@ -4,6 +4,20 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
 
+function apaste_size(int $bytes): string
+{
+    if ($bytes < 1024) return number_format($bytes) . ' B';
+    if ($bytes < 1048576) return number_format($bytes / 1024, 1) . ' KiB';
+    if ($bytes < 1073741824) return number_format($bytes / 1048576, 1) . ' MiB';
+    return number_format($bytes / 1073741824, 1) . ' GiB';
+}
+
+function apaste_date(string $value): string
+{
+    $time = strtotime($value);
+    return $time === false ? 'Unknown' : gmdate('j M Y, H:i', $time) . ' UTC';
+}
+
 function apaste_request(string $method, string $path, ?array $payload = null, bool $raw = false): array|string
 {
     $base = rtrim(trim((string) (getenv('APASTE_API_URL') ?: 'https://paste.awarner.co.uk')), '/');

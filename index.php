@@ -7,6 +7,7 @@ $tileSettings = project_settings('tileimagegen');
 $portfolioSettings = project_settings('portfolio');
 $evolutionSettings = project_settings('evolutioncdn');
 $discordBotsSettings = project_settings('discordbots');
+$apasteSettings = project_settings('apaste');
 $escape = static fn(mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 dashboard_header('Dashboard');
 ?>
@@ -14,8 +15,8 @@ dashboard_header('Dashboard');
     <div class="section-title"><span><small>DASHBOARD</small><h1>YOUR PROJECTS</h1></span><p>Select a project to begin managing its services.</p></div>
     <div class="project-cards">
         <article class="project-card">
-            <div class="project-card-heading"><span class="project-icon portfolio-icon"><i data-lucide="clipboard-list"></i></span></div>
-            <div><h2>aPaste</h2><a href="https://paste.awarner.co.uk" target="_blank" rel="noreferrer">paste.awarner.co.uk <i data-lucide="external-link"></i></a><p>Manage pastes, branding and upload protection.</p></div>
+            <div class="project-card-heading"><span class="project-icon apaste-icon"><i data-lucide="<?= $escape($apasteSettings['icon']) ?>"></i></span><span class="project-state"><i></i>Ready</span></div>
+            <div><h2><?= $escape($apasteSettings['title']) ?></h2><a href="https://<?= $escape($apasteSettings['domain']) ?>" target="_blank" rel="noreferrer"><?= $escape($apasteSettings['domain']) ?> <i data-lucide="external-link"></i></a><p><?= $escape($apasteSettings['description']) ?></p></div>
             <a class="primary-button" href="/apaste/">Manage project <i data-lucide="arrow-right"></i></a>
         </article>
         <article class="project-card">

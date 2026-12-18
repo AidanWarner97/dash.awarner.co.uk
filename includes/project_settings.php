@@ -8,6 +8,16 @@ require_once __DIR__ . '/update_manager.php';
 function project_definitions(): array
 {
     return [
+        'apaste' => [
+            'prefix' => 'APASTE',
+            'direct_database' => false,
+            'defaults' => [
+                'title' => 'aPaste',
+                'domain' => 'paste.awarner.co.uk',
+                'icon' => 'clipboard-list',
+                'description' => 'Manage pastes, branding and upload protection.',
+            ],
+        ],
         'tileimagegen' => [
             'prefix' => 'TILEIMAGEGEN',
             'defaults' => [
@@ -92,6 +102,7 @@ function project_icon_options(): array
         'layers-3' => 'Layers',
         'cloud-download' => 'Cloud download',
         'bot' => 'Bot',
+        'clipboard-list' => 'Clipboard',
     ];
 }
 
