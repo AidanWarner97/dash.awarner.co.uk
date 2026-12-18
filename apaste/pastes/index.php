@@ -48,14 +48,16 @@ dashboard_header($project['title'] . ': Pastes', 'apaste-pastes', 'apaste');
     <?php if (isset($_GET['deleted'])): ?><div class="flash success"><i data-lucide="circle-check"></i>Paste deleted.</div><?php endif; ?>
     <?php if ($error !== null): ?><div class="flash error" role="alert"><i data-lucide="circle-alert"></i><?= $escape($error) ?></div><?php endif; ?>
     <?php if (!updates_writes_enabled()): ?><div class="data-notice"><i data-lucide="lock-keyhole"></i><div><strong>Paste deletion is disabled</strong><p>Browsing remains available. Enable dashboard writes to delete pastes.</p></div></div><?php endif; ?>
-    <article class="content-card overview-panel"><div class="card-heading"><div><small><?= is_array($list) ? number_format((int) $list['total']) . ' STORED' : 'UNAVAILABLE' ?></small><h2>PASTES</h2></div><i data-lucide="files"></i></div>
-        <div class="overview-list">
+    <article class="content-card overview-panel bucket-browser"><div class="card-heading"><div><small><?= is_array($list) ? number_format((int) $list['total']) . ' STORED' : 'UNAVAILABLE' ?></small><h2>PASTES</h2></div><i data-lucide="files"></i></div>
+        <div class="bucket-list">
         <?php if (!is_array($list)): ?><div class="list-message">Paste data is unavailable.</div>
         <?php elseif (empty($list['pastes'])): ?><div class="list-message">No pastes on this page.</div>
         <?php else: foreach ($list['pastes'] as $item): ?>
-            <div class="overview-row apaste-list-row">
-                <span><a class="apaste-list-link" href="?page=<?= $page ?>&amp;id=<?= $escape(rawurlencode((string) $item['id'])) ?>#paste-preview"><strong><?= $escape($item['id']) ?></strong></a><small><?= $escape(apaste_size((int) $item['size'])) ?> · Expires <?= $escape(apaste_date((string) $item['expires'])) ?></small></span>
-                <div class="apaste-list-actions"><a class="icon-button" href="?page=<?= $page ?>&amp;id=<?= $escape(rawurlencode((string) $item['id'])) ?>#paste-preview" title="View" aria-label="View <?= $escape($item['id']) ?>"><i data-lucide="eye"></i></a><form method="post" onsubmit="return confirm('Permanently delete this paste?')"><input type="hidden" name="csrf_token" value="<?= $escape(auth_csrf_token()) ?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= $escape($item['id']) ?>"><button class="icon-button delete-update" type="submit" title="Delete" aria-label="Delete <?= $escape($item['id']) ?>"<?= updates_writes_enabled() ? '' : ' disabled' ?>><i data-lucide="trash-2"></i></button></form></div>
+            <div class="bucket-row apaste-list-row">
+                <span class="bucket-file-icon"><i data-lucide="file-code-2"></i></span>
+                <span class="bucket-name"><a href="?page=<?= $page ?>&amp;id=<?= $escape(rawurlencode((string) $item['id'])) ?>#paste-preview"><strong><?= $escape($item['id']) ?></strong></a><small><span class="apaste-mobile-size"><?= $escape(apaste_size((int) $item['size'])) ?> · </span>Expires <?= $escape(apaste_date((string) $item['expires'])) ?></small></span>
+                <span class="bucket-size"><?= $escape(apaste_size((int) $item['size'])) ?></span>
+                <div class="table-actions"><a class="icon-button" href="?page=<?= $page ?>&amp;id=<?= $escape(rawurlencode((string) $item['id'])) ?>#paste-preview" title="View" aria-label="View <?= $escape($item['id']) ?>"><i data-lucide="eye"></i></a><form method="post" onsubmit="return confirm('Permanently delete this paste?')"><input type="hidden" name="csrf_token" value="<?= $escape(auth_csrf_token()) ?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= $escape($item['id']) ?>"><button class="icon-button delete-update" type="submit" title="Delete" aria-label="Delete <?= $escape($item['id']) ?>"<?= updates_writes_enabled() ? '' : ' disabled' ?>><i data-lucide="trash-2"></i></button></form></div>
             </div>
         <?php endforeach; endif; ?>
         </div>

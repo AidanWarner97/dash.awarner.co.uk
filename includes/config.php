@@ -20,7 +20,13 @@ function load_dashboard_environment(string $file): void
     }
 }
 
+$GLOBALS['dashboard_process_environment_keys'] = array_fill_keys(array_keys(getenv()), true);
 load_dashboard_environment(dirname(__DIR__) . '/.env');
+
+function dashboard_environment_is_external(string $key): bool
+{
+    return isset($GLOBALS['dashboard_process_environment_keys'][$key]);
+}
 
 function dashboard_cache_directory(): string
 {

@@ -183,10 +183,16 @@ function project_settings_write_environment(array $changes): void
         $lines[] = $key . '=' . project_settings_environment_value((string) $value);
     }
 
-    $temporary = $file . '.tmp';
-    if (file_put_contents($temporary, implode(PHP_EOL, $lines) . PHP_EOL, LOCK_EX) === false || !rename($temporary, $file)) {
-        @unlink($temporary);
-        throw new RuntimeException('The project settings could not be saved.');
+    $temporary = tempnam(dirname($file), '.env-');
+    if ($temporary === false) throw new RuntimeException('The project settings could not be saved.');
+    try {
+        if (dirname($temporary) !== dirname($file) || file_put_contents($temporary, implode(PHP_EOL, $lines) . PHP_EOL, LOCK_EX) === false || !rename($temporary, $file)) {
+            throw new RuntimeException('The project settings could not be saved.');
+        }
+    } finally {
+        if (is_file($temporary) && !unlink($temporary)) {
+            error_log('The temporary project settings file could not be removed.');
+        }
     }
 
     foreach ($changes as $key => $value) putenv($key . '=' . $value);
@@ -248,7 +254,7 @@ function project_database_table(string $project, string $baseName): string
     return '`' . $tableName . '`';
 }
 
-function render_project_settings(string $project, bool $renderSaveAction = true): void
+function render_project_settings(string $project, bool $renderSaveAction = true, ?callable $renderNotices = null): void
 {
     $settings = project_settings($project);
     $hasDirectDatabase = project_has_direct_database($project);
@@ -260,6 +266,7 @@ function render_project_settings(string $project, bool $renderSaveAction = true)
         <div class="section-title project-title"><span><small><?= $escape(strtoupper($settings['domain'])) ?></small><h1>PROJECT SETTINGS</h1></span><a class="secondary-button" href="https://<?= $escape($settings['domain']) ?>" target="_blank" rel="noreferrer"><i data-lucide="external-link"></i>Visit site</a></div>
         <?php if (isset($_GET['saved'])): ?><div class="flash success"><i data-lucide="circle-check"></i>Settings saved.</div><?php endif; ?>
         <?php if ($hasError): ?><div class="flash error"><i data-lucide="circle-alert"></i><?= $escape($GLOBALS['project_settings_error']) ?></div><?php endif; ?>
+        <?php if ($renderNotices !== null) $renderNotices(); ?>
         <form class="settings-accordion-list <?= $renderSaveAction ? 'settings-accordion-complete' : 'settings-accordion-continues' ?>" id="project-settings-form" method="post">
             <input type="hidden" name="csrf_token" value="<?= $escape(updates_csrf_token()) ?>">
             <details class="settings-accordion"<?= $hasError ? ' open' : '' ?>><summary><span class="settings-accordion-icon"><i data-lucide="panel-top"></i></span><span><strong>Project Identity</strong><small>Title, domain, appearance, and source location</small></span><i class="settings-chevron" data-lucide="chevron-down"></i></summary><div class="settings-accordion-body"><div class="settings-fields">

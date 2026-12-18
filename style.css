@@ -509,6 +509,7 @@ main { grid-column: 2; width: min(1160px, 100%); margin: 0 auto; padding: 2rem; 
 .settings-accordion-list > .settings-accordion, .settings-extension-list > .settings-accordion { border-bottom: 0; border-radius: 0; }
 .settings-accordion-list > .settings-accordion:first-of-type { border-radius: var(--radius) var(--radius) 0 0; }
 .settings-accordion-complete > .settings-accordion:last-of-type, .settings-extension-list > .settings-accordion:last-of-type { border-bottom: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
+.settings-accordion-complete > .settings-accordion:first-of-type:last-of-type { border-radius: var(--radius); }
 .settings-accordion > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.8rem; align-items: center; padding: 0.9rem 1.1rem; cursor: pointer; list-style: none; }
 .settings-accordion > summary::-webkit-details-marker { display: none; }
 .settings-accordion > summary:hover { background: var(--panel-dark); }
@@ -539,13 +540,14 @@ main { grid-column: 2; width: min(1160px, 100%); margin: 0 auto; padding: 2rem; 
 .connection-state.error i { background: #f38ba8; }
 .settings-actions { display: flex; grid-column: 1 / -1; justify-content: flex-end; }
 .settings-fields label small { color: var(--muted); font-size: 0.58rem; font-weight: 500; line-height: 1.5; }
-.apaste-settings { display: grid; gap: 1rem; }
-.apaste-settings .settings-accordion { border: 1px solid var(--line); border-radius: var(--radius); }
+.apaste-settings .settings-page-actions { gap: 0.65rem; }
 .settings-fields .apaste-toggle { display: flex; align-items: center; gap: 0.65rem; }
 .settings-fields .apaste-toggle input { width: 1.15rem; min-height: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
 .settings-fields input[type="color"] { max-width: 6rem; padding: 0.3rem; }
 .apaste-browser { margin-top: 1rem; }
-.apaste-list-row { align-items: center; }
+.apaste-list-row:first-child { border-top: 0; }
+.apaste-list-row .bucket-name a:hover { color: var(--accent); text-decoration: underline; }
+.apaste-mobile-size { display: none; }
 .apaste-list-link { color: var(--text); text-decoration: none; }
 .apaste-list-link:hover { color: var(--accent); text-decoration: underline; }
 .apaste-list-actions { display: flex; align-items: center; gap: 0.45rem; }
@@ -553,12 +555,8 @@ main { grid-column: 2; width: min(1160px, 100%); margin: 0 auto; padding: 2rem; 
 .apaste-pagination { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1.2rem; border-top: 1px solid var(--line); }
 .apaste-pagination span { color: var(--muted); font-size: 0.68rem; }
 .apaste-paste-body { max-height: 70vh; margin: 1.2rem; padding: 1rem; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); background: var(--base); font: 0.8rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; tab-size: 4; }
-.apaste-settings-actions { display: flex; justify-content: flex-end; }
 @media (max-width: 480px) {
-    .apaste-list-row { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-    .apaste-list-actions { justify-content: flex-start; }
     .apaste-paste-body { margin: 0.8rem; }
-    .apaste-settings-actions .primary-button { width: 100%; }
 }
 .catalogue-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .catalogue-summary span { min-width: 0; padding: 1rem 1.2rem; border-right: 1px solid var(--line); }
@@ -802,6 +800,7 @@ main { grid-column: 2; width: min(1160px, 100%); margin: 0 auto; padding: 2rem; 
     .settings-accordion > summary { padding-inline: 0.8rem; }
     .settings-accordion-body .settings-actions { align-items: stretch; flex-direction: column-reverse; padding: 0 1rem 1rem; }
     .settings-accordion-body .settings-actions .primary-button, .settings-accordion-body .settings-actions .secondary-button, .settings-page-actions .primary-button { width: 100%; }
+    .apaste-settings .settings-page-actions { flex-direction: column; }
     .settings-actions .primary-button { width: 100%; }
     .catalogue-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .catalogue-summary span { border-bottom: 1px solid var(--line); }
@@ -819,6 +818,7 @@ main { grid-column: 2; width: min(1160px, 100%); margin: 0 auto; padding: 2rem; 
     .bucket-action { align-items: stretch; flex-direction: column; min-height: 0; padding: 1rem; }
     .bucket-browser { min-height: 0; padding: 0; }
     .bucket-row { grid-template-columns: auto minmax(0, 1fr) auto; padding-inline: 0.75rem; }
+    .apaste-mobile-size { display: inline; }
     .bucket-size { display: none; }
     .access-filters { grid-template-columns: 1fr; }
     .access-filters .search-field { grid-column: auto; }

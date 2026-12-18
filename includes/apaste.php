@@ -2,7 +2,34 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/project_settings.php';
+
+function apaste_api_url(string $url): string
+{
+    $url = rtrim(trim($url), '/');
+    $parts = parse_url($url);
+    if (!filter_var($url, FILTER_VALIDATE_URL) || !is_array($parts) || ($parts['scheme'] ?? '') !== 'https' || empty($parts['host']) || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment']) || !empty($parts['path'])) {
+        throw new InvalidArgumentException('The aPaste API URL must be an HTTPS origin without a path or credentials.');
+    }
+    return $url;
+}
+
+function apaste_save_connection(array $input): void
+{
+    if (!updates_writes_enabled()) throw new RuntimeException('Dashboard writes are disabled.');
+    $changes = [];
+    if (!dashboard_environment_is_external('APASTE_API_URL')) {
+        $changes['APASTE_API_URL'] = apaste_api_url((string) ($input['api_url'] ?? ''));
+    }
+    $token = trim((string) ($input['api_token'] ?? ''));
+    if ($token !== '') {
+        if (dashboard_environment_is_external('APASTE_API_TOKEN')) throw new RuntimeException('The API key is managed by the server environment and cannot be changed here.');
+        if (!preg_match('/\A[0-9a-f]{64}\z/', $token)) throw new InvalidArgumentException('The API key must be 64 lowercase hexadecimal characters.');
+        $changes['APASTE_API_TOKEN'] = $token;
+    }
+    if ($changes === []) throw new RuntimeException('The API connection is managed by the server environment.');
+    project_settings_write_environment($changes);
+}
 
 function apaste_size(int $bytes): string
 {
@@ -20,11 +47,7 @@ function apaste_date(string $value): string
 
 function apaste_request(string $method, string $path, ?array $payload = null, bool $raw = false): array|string
 {
-    $base = rtrim(trim((string) (getenv('APASTE_API_URL') ?: 'https://paste.awarner.co.uk')), '/');
-    $parts = parse_url($base);
-    if (!is_array($parts) || ($parts['scheme'] ?? '') !== 'https' || empty($parts['host']) || isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment']) || !empty($parts['path'])) {
-        throw new RuntimeException('APASTE_API_URL must be an HTTPS origin without a path or credentials.');
-    }
+    $base = apaste_api_url((string) (getenv('APASTE_API_URL') ?: 'https://paste.awarner.co.uk'));
     $token = trim((string) (getenv('APASTE_API_TOKEN') ?: ''));
     if (!preg_match('/\A[0-9a-f]{64}\z/', $token)) {
         throw new RuntimeException('Configure APASTE_API_TOKEN on the dashboard server.');
